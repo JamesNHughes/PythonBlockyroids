@@ -49,14 +49,14 @@ When you qualify for the top-10 high-score table:
 
 ### Objective
 
-Destroy asteroids and UFOs to score points. Survive as long as possible.
-All objects (ship, bullets, asteroids, UFOs) wrap around the screen edges.
+Destroy blockyroids and UFOs to score points. Survive as long as possible.
+All objects (ship, bullets, blockyroids, UFOs) wrap around the screen edges.
 
-### Asteroids
+### Blockyroids
 
-Large asteroids split into 2 medium asteroids when destroyed.
-Medium asteroids split into 2 small asteroids.
-Small asteroids are destroyed outright — and may spawn a power-up.
+Large blockyroids split into 2 medium blockyroids when destroyed.
+Medium blockyroids split into 2 small blockyroids.
+Small blockyroids are destroyed outright — and may spawn a power-up.
 
 ### UFOs
 

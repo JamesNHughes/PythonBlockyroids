@@ -628,7 +628,7 @@ class Game:
 
         # Starfield/warp (simple animated background)
         self._stars_play: list[Star] = self._make_starfield(count=70, speed_range=(14.0, 55.0))
-        # High-scores starfield matches PythonAsteroids: depth-projection star streaks.
+        # High-scores starfield matches PythonBlockyroids: depth-projection star streaks.
         self._hs_stars: list[DepthStar] = []
         self._hs_star_spread = float(min(LOGICAL_W, LOGICAL_H)) * 0.45
         self._init_high_score_starfield()
@@ -1838,7 +1838,7 @@ class Game:
             if b.life <= 0:
                 self.bullets.remove(b)
 
-        # Update asteroids
+        # Update blockyroids
         for a in self.asteroids:
             a.update(dt)
 
@@ -1904,7 +1904,7 @@ class Game:
                     with contextlib.suppress(Exception):
                         self.assets.sound("sufofire.ogg" if u.kind == "small" else "bigufofire.ogg").play()
 
-        # Collisions: bullets vs asteroids
+        # Collisions: bullets vs blockyroids
         for b in list(self.bullets):
             for a in list(self.asteroids):
                 if (b.pos - a.pos).length_squared() <= (b.radius + a.radius) ** 2:
@@ -1964,7 +1964,7 @@ class Game:
                             self.powerups.remove(p)
                     break
 
-        # Collisions: ship vs asteroids/ufo bullets
+        # Collisions: ship vs blockyroids/ufo bullets
         if self._ship_alive and self.ship.invuln <= 0.0:
             for a in self.asteroids:
                 if (self.ship.pos - a.pos).length_squared() <= (self.ship.radius + a.radius) ** 2:
@@ -1990,7 +1990,7 @@ class Game:
                 break
 
         # Only trigger end-of-wave once; during the between-waves timer we intentionally
-        # have zero asteroids but should not keep incrementing rounds.
+        # have zero blockyroids but should not keep incrementing rounds.
         if (not self.asteroids) and self._between_waves_timer <= 0.0:
             self._end_of_wave()
 
@@ -2252,7 +2252,7 @@ class Game:
     def _draw_title(self) -> None:
         safe = pygame.Rect(40, 30, LOGICAL_W - 80, LOGICAL_H - 60)
 
-        # Background animated asteroids
+        # Background animated blockyroids
         for a in self.title_asteroids:
             try:
                 if a.kind == "big":
@@ -2356,7 +2356,7 @@ class Game:
     def _draw_highscores(self) -> None:
         safe = pygame.Rect(40, 30, LOGICAL_W - 80, LOGICAL_H - 60)
 
-        # PythonAsteroids-style starfield background
+        # PythonBlockyroids-style starfield background
         self._draw_high_score_starfield()
 
         header = self.font.render("HIGH SCORES", True, (255, 255, 255))
@@ -2446,7 +2446,7 @@ class Game:
         self._draw_starfield(self._stars_play, color=(200, 200, 200))
         self._draw_warp()
 
-        # Asteroids
+        # Blockyroids
         for a in self.asteroids:
             try:
                 if a.kind == "big":
